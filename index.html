@@ -1,0 +1,80 @@
+<html>
+<head>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+    <h1>RPS GAMEPLAY</h1>
+
+    <table border="1">
+        <tr>
+            <!-- Input box to display the result of each round -->
+            <td colspan="2">
+                <input type="text" id="inputbox" readonly />
+            </td>
+        </tr>
+        <tr>
+            <!-- Table headers -->
+            <td>Computer Options</td>
+            <td>User Options</td>
+        </tr>
+        <tr>
+            <!-- Computer choice will appear here -->
+            <td id="computerChoice" rowspan="3">-</td>
+            <!-- User choice triggers the 'choice' function with 'rock' as argument -->
+            <td onclick="choice('rock')">Rock</td>
+        </tr>
+        <tr>
+            
+            <td onclick="choice('paper')">Paper</td>
+        </tr>
+        <tr>
+            
+            <td onclick="choice('scissors')">Scissors</td>
+        </tr>
+    </table><br>
+
+    <!-- Button to refresh page -->
+    <button id="home">Refresh</button>
+
+    <script>
+        // Event listener for the refresh button
+        document.getElementById("home").addEventListener('click', () => {
+            window.open("index.html", "_self"); // Opens index.html in the same tab
+        });
+
+        // Function to get a random item from an array
+        function getRandomItem(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        // Main function called when user clicks an option
+        function choice(userChoice) {
+            const options = ["rock", "paper", "scissors"]; // Possible choices
+            const computerChoice = getRandomItem(options); // Random computer choice
+
+            // Display computer's choice in the table
+            document.getElementById("computerChoice").innerText = computerChoice;
+
+            // Determine the result of the game
+            let result = "";
+            if (userChoice === computerChoice) {
+                result = "Tie!"; // Both chose the same
+            } else if (
+                (userChoice === "rock" && computerChoice === "scissors") ||
+                (userChoice === "paper" && computerChoice === "rock") ||
+                (userChoice === "scissors" && computerChoice === "paper")
+            ) {
+                result = "You Win!"; // User wins
+            } else {
+                result = "You Lose!"; // Computer wins
+            }
+
+            // Display the result in the input box
+            document.getElementById("inputbox").value = result;
+
+            // Log everything in console for debugging
+            console.log(`User: ${userChoice}, Computer: ${computerChoice}, Result: ${result}`);
+        }
+    </script>
+</body>
+</html>
